@@ -1,12 +1,12 @@
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
 import 'api_service.dart';
 
 class AuthService {
   static const FlutterSecureStorage _storage =
       FlutterSecureStorage();
 
+  // Inscription du client
   static Future<Map<String, dynamic>> register({
     required String fullName,
     required String email,
@@ -24,6 +24,7 @@ class AuthService {
     );
   }
 
+  // Connexion du client
   static Future<Map<String, dynamic>> login({
     required String email,
     required String password,
@@ -50,14 +51,17 @@ class AuthService {
     return response;
   }
 
+  // Récupérer le JWT
   static Future<String?> getToken() async {
     return await _storage.read(key: 'access_token');
   }
 
+  // Déconnexion
   static Future<void> logout() async {
     await _storage.delete(key: 'access_token');
   }
 
+  // Récupérer le profil connecté
   static Future<Map<String, dynamic>> getProfile() async {
     final token = await getToken();
 
